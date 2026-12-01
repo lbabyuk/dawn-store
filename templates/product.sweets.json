@@ -15,7 +15,7 @@
         "eyebrow": {
           "type": "text",
           "settings": {
-            "text": "HANDMADE · FRESH INGREDIENTS · SEASONAL FRUITS",
+            "text": "{{ product.metafields.custom.pdp_highlights.value }}",
             "text_style": "uppercase"
           }
         },
