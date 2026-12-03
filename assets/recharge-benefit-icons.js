@@ -1,18 +1,27 @@
 (function () {
+ // Lucide-style outline icons (ISC license), drawn in a 24x24 grid.
+  // The widget scales and shifts the mask, so the viewBox adds padding around the icon.
+  function wrap(inner) {
+    return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 36 36' " +
+      "fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+      inner + "</svg>";
+  }
+
   // One icon per benefit item, in the same order as the list in the widget
   var ICONS = [
-    // 1. Save 15% (tag)
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><path fill-rule='evenodd' d='M5 5h8l8 8-8 8-8-8zM9 8.5a1.5 1.5 0 1 0 .01 0z'/></svg>",
+    // 1. Save 15% (percent)
+    wrap("<line x1='19' x2='5' y1='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/>"),
+
     // 2. Free shipping (truck)
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><path d='M3 7h12v9H3zM15 10h4l3 3v3h-7zM7 18a2 2 0 1 0 .01 0zM17 18a2 2 0 1 0 .01 0z'/></svg>",
-    // 3. No commitment (heart)
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><path d='M13 21c-6-4-9-7.5-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3.5-3 7-9 11z'/></svg>"
+    wrap("<path d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/><path d='M15 18H9'/><path d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14'/><circle cx='17' cy='18' r='2'/><circle cx='7' cy='18' r='2'/>"),
+
+    // 3. No commitment, cancel anytime (shield with check)
+    wrap("<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/><path d='m9 12 2 2 4-4'/>")
   ];
 
   var ICON_URLS = ICONS.map(function (svg) {
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   });
-
   var observed = new WeakSet();
   var timer;
 
