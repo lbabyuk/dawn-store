@@ -1,8 +1,8 @@
 (function () {
- // Lucide-style outline icons (ISC license), drawn in a 24x24 grid.
-  // The widget scales and shifts the mask, so the viewBox adds padding around the icon.
+  // Lucide-style outline icons (ISC license), plain 24x24 grid.
+  // Mask size and position are controlled by the injected CSS below.
   function wrap(inner) {
-    return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 36 36' " +
+    return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' " +
       "fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
       inner + "</svg>";
   }
@@ -22,11 +22,62 @@
   var ICON_URLS = ICONS.map(function (svg) {
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   });
-  var observed = new WeakSet();
-  var timer;
+
+  // CSS injected into the widget shadow root (the only way to resize li::before)
+  var STYLE_ID = 'rc-benefit-icons-style';
+  var CSS =
+    '[part~="rc-benefits__list"] li {' +
+      'position: relative !important;' +
+      'padding-left: 2.9em !important;' +
+      'min-height: 2em;' +
+      'margin-bottom: 0.5em !important;' +
+      'display: flex;' +
+      'align-items: center;' +
+    '}' +
+    '[part~="rc-benefits__list"] li:last-child { margin-bottom: 0 !important; }' +
+    /* Icon */
+    '[part~="rc-benefits__list"] li::before {' +
+      'top: 50% !important;' +
+      'left: 0.45em !important;' +
+      'width: 1.1em !important;' +
+      'height: 1.1em !important;' +
+      'transform: translateY(-50%);' +
+      '-webkit-mask-size: contain !important;' +
+      'mask-size: contain !important;' +
+      '-webkit-mask-repeat: no-repeat !important;' +
+      'mask-repeat: no-repeat !important;' +
+      '-webkit-mask-position: center !important;' +
+      'mask-position: center !important;' +
+      'z-index: 1;' +
+    '}' +
+    /* Border ring around the icon */
+    '[part~="rc-benefits__list"] li::after {' +
+      'content: "";' +
+      'position: absolute;' +
+      'left: 0;' +
+      'top: 50%;' +
+      'transform: translateY(-50%);' +
+      'width: 2em;' +
+      'height: 2em;' +
+      'box-sizing: border-box;' +
+      'border: 1.5px solid var(--rc-widget-bullet-icon-image-color, #B88936);' +
+      'border-radius: 50%;' +
+      'background: rgba(184, 137, 54, 0.08);' +
+    '}';
+
+  function ensureStyle(root) {
+    if (root === document || root.getElementById(STYLE_ID)) return;
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = CSS;
+    root.appendChild(style);
+  }
 
   function applyIcons(root) {
-    root.querySelectorAll('[part~="rc-benefits__list"]').forEach(function (list) {
+    var lists = root.querySelectorAll('[part~="rc-benefits__list"]');
+    if (!lists.length) return;
+    ensureStyle(root);
+    lists.forEach(function (list) {
       list.querySelectorAll('li').forEach(function (li, i) {
         if (ICON_URLS[i]) {
           li.style.setProperty('--rc-widget-bullet-icon-image', ICON_URLS[i]);
@@ -35,11 +86,14 @@
     });
   }
 
+  var observed = new WeakSet();
+  var timer;
+
   function scan(root) {
     applyIcons(root);
     root.querySelectorAll('*').forEach(function (el) {
       if (el.shadowRoot) {
-        // Re-apply icons when the widget re-renders (e.g. plan change)
+        // Re-apply when the widget re-renders (e.g. plan change)
         if (!observed.has(el.shadowRoot)) {
           observed.add(el.shadowRoot);
           new MutationObserver(schedule).observe(el.shadowRoot, { childList: true, subtree: true });
