@@ -53,6 +53,7 @@
         "slide_4kxEaU",
         "slide_dJXPhE"
       ],
+      "disabled": true,
       "name": "t:sections.slideshow.presets.name",
       "settings": {
         "layout": "full_bleed",
@@ -81,12 +82,14 @@
       "block_order": [
         "rebuy_personalization_engine_rebuy_widget_QUHJgX"
       ],
+      "disabled": true,
       "settings": {
         "include_margins": true
       }
     },
     "custom_product_slider_3xnNPC": {
       "type": "custom-product-slider",
+      "disabled": true,
       "name": "Custom Product Slider",
       "settings": {
         "title": "TREAT YOURSELF TO MORE",
@@ -139,6 +142,7 @@
         "text_dWQnUi",
         "buttons_t3PGBR"
       ],
+      "disabled": true,
       "name": "t:sections.image-banner.presets.name",
       "settings": {
         "image": "shopify://shop_images/two-red-cocktails-on-a-tray.jpg",
@@ -185,6 +189,7 @@
         "text_ixqBy3",
         "button_DUY4F9"
       ],
+      "disabled": true,
       "name": "t:sections.image-with-text.presets.name",
       "settings": {
         "image": "shopify://shop_images/berry-cheesecake.jpg",
@@ -283,6 +288,7 @@
         "card_QetACw",
         "card_fkn6ci"
       ],
+      "disabled": true,
       "name": "Custom Collage Grid",
       "settings": {
         "title": "",
@@ -325,6 +331,7 @@
         "text_WWbdYH",
         "buttons_XEHfKq"
       ],
+      "disabled": true,
       "name": "t:sections.image-banner.presets.name",
       "settings": {
         "image": "shopify://shop_images/summer-cocktials.jpg",
@@ -373,6 +380,7 @@
         "image_block_bQ8DdG",
         "image_block_iwUgmc"
       ],
+      "disabled": true,
       "name": "Image marquee",
       "settings": {
         "bg_color": "#ffffff",
@@ -480,6 +488,7 @@
         "testimonial_pfTWNL",
         "testimonial_y8pJXd"
       ],
+      "disabled": true,
       "name": "Sweet Reviews Slider",
       "settings": {
         "heading": "LOVED BY CAKE & SWEET LOVERS",
@@ -508,6 +517,7 @@
     },
     "aroma_insert_R8f4ai": {
       "type": "aroma-insert",
+      "disabled": true,
       "name": "Aroma Insert",
       "settings": {
         "heading": "<strong>BETTER DAYS SMELL LIKE ORANGES.</strong>",
@@ -555,6 +565,7 @@
         "faq_item_En3whj",
         "faq_item_DwrHdb"
       ],
+      "disabled": true,
       "name": "Custom FAQ with Image",
       "settings": {
         "subheading": "<p>FIND JOY IN EVERY BITE</p>",
@@ -611,6 +622,7 @@
         "image_block_rQ98xe",
         "image_block_4NTF69"
       ],
+      "disabled": true,
       "name": "Image marquee",
       "settings": {
         "bg_color": "#ffffff",
@@ -669,6 +681,7 @@
         "feature_VqFFHn",
         "feature_KiBHkm"
       ],
+      "disabled": true,
       "name": "Features Center Image",
       "settings": {
         "subheading": "<p>FEATURES</p>",
@@ -734,6 +747,7 @@
         "step_LhMPTk",
         "step_fUdkJe"
       ],
+      "disabled": true,
       "name": "How It Works Steps",
       "settings": {
         "script_subheading": "How It Works?",
@@ -774,6 +788,7 @@
         "stat_Ddxm8f",
         "stat_hMQVCU"
       ],
+      "disabled": true,
       "name": "About Chef Section",
       "settings": {
         "primary_image": "shopify://shop_images/69e73176664ca1c320aa41a5_optimized_1140_c1140x1140-0x0.webp",
@@ -1100,6 +1115,7 @@
       "block_order": [
         "klaviyo_email_marketing_sms_form_embed_block_xCkmca"
       ],
+      "disabled": true,
       "settings": {
         "include_margins": true
       }
@@ -1155,6 +1171,7 @@
         "step_xeeDPP",
         "step_9Criq3"
       ],
+      "disabled": true,
       "name": "Bundle builder",
       "settings": {
         "heading_accent": "Sweet savings",
